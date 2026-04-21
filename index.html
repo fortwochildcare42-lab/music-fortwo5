@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>imagine if — Listening Worksheet</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#f2f3fa;
+    --surface:#f8f9ff;
+    --accent:#4a5aa8;
+    --accent-dark:#2a3478;
+    --accent2:#8a4a90;
+    --text:#141420;
+    --muted:#585870;
+    --border:#c0c8e8;
+    --ok:#2d6a4f;
+    --ng:#b5323a;
+    --tag:#dce0f8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Outfit','Noto Sans JP',sans-serif;background:var(--bg);color:var(--text);font-size:16px;line-height:1.7;}
+
+  /* ── HEADER ── */
+  .hdr{background:linear-gradient(135deg,var(--accent-dark) 0%,#6878c0 100%);color:#fff;padding:2.6rem 3rem 2.2rem;position:relative;overflow:hidden;}
+  .hdr::before{content:'';position:absolute;right:-40px;top:-40px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.06);}
+  .hdr::after{content:'';position:absolute;left:55%;bottom:-50px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.04);}
+  .hdr-label{font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:10px;}
+  .hdr-title{font-size:28px;font-weight:600;margin-bottom:6px;}
+  .hdr-sub{font-size:14px;color:rgba(255,255,255,.7);font-weight:300;}
+  .hdr-deco{position:absolute;right:3rem;top:50%;transform:translateY(-50%);font-size:56px;opacity:.15;}
+
+  .wrap{max-width:760px;margin:0 auto;padding:2.2rem 1.5rem 4rem;}
+
+  /* ── INTRO ── */
+  .step-intro{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--accent2);border-radius:0 12px 12px 0;padding:1.1rem 1.4rem;margin-bottom:2.2rem;font-size:15px;line-height:1.9;color:var(--muted);}
+  .step-intro strong{color:var(--text);}
+
+  /* ── FLOW MARKER ── */
+  .flow-marker{display:flex;align-items:center;gap:12px;margin:2.4rem 0 .8rem;}
+  .flow-num{min-width:36px;height:36px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;}
+  .flow-info{flex:1;}
+  .flow-title{font-size:17px;font-weight:600;color:var(--accent);}
+  .flow-sub{font-size:13px;color:var(--muted);font-weight:400;}
+  .flow-badge{display:inline-block;font-size:11px;font-weight:600;border-radius:20px;padding:3px 11px;margin-left:8px;vertical-align:middle;}
+  .diff-easy{background:#e6f5ec;color:var(--ok);}
+  .diff-mid{background:#eaecff;color:#2a3478;}
+  .diff-hard{background:#f5e8f8;color:#6a207a;}
+
+  /* ── SECTION TAG ── */
+  .lyric-section-tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--accent);color:#fff;border-radius:5px;padding:3px 10px;margin-bottom:12px;}
+
+  /* ── CARD ── */
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.6rem 1.8rem;margin-bottom:1.2rem;}
+  .card-label{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;}
+
+  /* ── LYRIC LINES ── */
+  .lyric-block{margin-bottom:8px;}
+  .lyric-line{font-size:16px;line-height:3;display:flex;flex-wrap:wrap;align-items:center;gap:7px;}
+  .lyric-word{color:var(--text);}
+  .blank-num{font-size:10px;color:var(--accent2);font-weight:700;margin-right:1px;}
+
+  /* ── CHOICE BUTTONS ── */
+  .choice-group{display:inline-flex;gap:6px;flex-wrap:wrap;align-items:center;}
+  .choice-btn{font-family:'Outfit','Noto Sans JP',sans-serif;font-size:14px;font-weight:500;border:1.5px solid var(--border);border-radius:20px;padding:4px 16px;background:var(--tag);color:var(--text);cursor:pointer;transition:all .15s;}
+  .choice-btn:hover{background:#b8c4f0;border-color:#8898d8;}
+  .choice-btn.selected{background:var(--accent);color:#fff;border-color:var(--accent);}
+  .choice-btn.revealed-ans{background:#e6f5ec;color:var(--ok);border-color:var(--ok);pointer-events:none;}
+  .choice-btn.revealed-ng{background:#fdecea;color:var(--ng);border-color:var(--ng);pointer-events:none;}
+
+  /* JP LINES */
+  .jp-line{font-size:13px;color:var(--muted);line-height:1.7;padding-left:4px;margin-top:-6px;margin-bottom:6px;display:none;}
+  .jp-line.show{display:block;}
+
+  /* ── BUTTONS ── */
+  .btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;}
+  .btn{font-family:'Outfit',sans-serif;font-size:14px;font-weight:500;border-radius:9px;border:none;cursor:pointer;padding:9px 20px;transition:all .18s;}
+  .btn-jp{background:var(--tag);color:var(--muted);border:1px solid var(--border);}
+  .btn-jp:hover{background:#b8c4f0;}
+  .btn-ans{background:var(--accent2);color:#fff;}
+  .btn-ans:hover{background:#6a2078;}
+  .btn-hint{background:var(--tag);color:var(--accent);border:1.5px solid var(--accent);font-weight:500;}
+  .btn-hint:hover{background:#b8c4f0;}
+
+  /* ── HINT BOX ── */
+  .hint-box{font-size:14px;margin-top:10px;padding:12px 16px;border-radius:9px;background:#eeefff;color:var(--muted);border-left:3px solid var(--accent);display:none;line-height:1.9;}
+  .hint-box.show{display:block;}
+  .hint-box .answer-label{font-size:13px;font-weight:700;color:var(--accent);display:block;margin-bottom:5px;}
+
+  /* ── Q NOTE ── */
+  .q-label{font-size:15px;line-height:1.8;margin-bottom:10px;color:var(--muted);}
+  .q-note{font-size:17px;font-style:italic;color:var(--accent-dark);background:#e8eaff;border-left:3px solid var(--accent);padding:12px 16px;border-radius:0 9px 9px 0;margin:10px 0;line-height:1.7;}
+  textarea.answer-input{width:100%;border:1.5px solid var(--border);border-radius:9px;padding:12px 16px;font-size:15px;font-family:'Outfit','Noto Sans JP',sans-serif;color:var(--text);background:#f5f6ff;margin-top:10px;outline:none;transition:border-color .2s;resize:vertical;min-height:80px;line-height:1.8;}
+  textarea.answer-input:focus{border-color:var(--accent);background:#fff;}
+
+  /* ── VOCAB GRID ── */
+  .vocab-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .vc{background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:1.1rem 1.3rem;}
+  .vc-word{font-size:19px;font-weight:600;color:var(--accent-dark);margin-bottom:4px;}
+  .vc-hint{font-size:12px;color:var(--muted);margin-bottom:11px;font-style:italic;}
+  .vc-choices{display:flex;flex-direction:column;gap:7px;}
+  .vc-opt{font-size:14px;background:var(--tag);border:1px solid var(--border);border-radius:8px;padding:9px 13px;cursor:pointer;transition:background .15s;line-height:1.5;}
+  .vc-opt:hover{background:#b8c4f0;}
+  .vc-opt.sel-ok{background:#e6f5ec;border-color:var(--ok);color:var(--ok);font-weight:600;pointer-events:none;}
+  .vc-opt.sel-ng{background:#fdecea;border-color:var(--ng);color:var(--ng);pointer-events:none;}
+  .vc-opt.reveal-ok{background:#e6f5ec;border-color:var(--ok);color:var(--ok);pointer-events:none;}
+
+  /* ── THINK BOX ── */
+  .think-box{background:linear-gradient(135deg,#eeeffe,#e4e8ff);border:1.5px solid #b8c0e8;border-radius:13px;padding:1.4rem 1.6rem;margin-bottom:1.2rem;}
+  .think-label{font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--accent);margin-bottom:10px;}
+  .think-q{font-size:15px;line-height:1.85;color:var(--text);margin-bottom:12px;}
+
+  /* ── FOCUS BOXES — accordion ── */
+  .focus-box{border-radius:11px;margin-top:12px;overflow:hidden;}
+  .focus-box+.focus-box{margin-top:9px;}
+  .focus-header{display:flex;align-items:center;gap:10px;padding:.85rem 1.2rem;cursor:pointer;user-select:none;transition:filter .15s;}
+  .focus-header:hover{filter:brightness(.96);}
+  .focus-tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:5px;padding:3px 9px;flex-shrink:0;}
+  .focus-title{font-size:14px;font-weight:600;flex:1;line-height:1.4;}
+  .focus-arrow{font-size:13px;flex-shrink:0;color:var(--muted);transition:transform .25s;}
+  .focus-box.open .focus-arrow{transform:rotate(180deg);}
+  .focus-body{display:none;padding:1rem 1.3rem 1.1rem;font-size:14.5px;line-height:1.95;border-top-width:1px;border-top-style:solid;}
+  .focus-box.open .focus-body{display:block;}
+  .focus-body ul{padding-left:1.3rem;margin:8px 0 4px;}
+  .focus-body li{margin-bottom:7px;}
+  .focus-body strong{font-weight:600;}
+  .eg-wrap{margin-top:10px;background:rgba(255,255,255,.65);border-radius:7px;padding:8px 12px;}
+  .eg-label{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px;display:block;opacity:.6;}
+  .eg-text{font-size:13.5px;font-style:italic;line-height:1.7;}
+  .structure-box{background:rgba(255,255,255,.5);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:14px;line-height:2.1;}
+  .structure-box .arrow{color:var(--muted);margin:0 6px;}
+
+  /* Grammar blue */
+  .focus-grammar{border:1.5px solid #90a8e8;}
+  .focus-grammar .focus-header{background:#eef0ff;}
+  .focus-grammar .focus-tag{background:#90a8e8;color:#0a1860;}
+  .focus-grammar .focus-title{color:#0a1860;}
+  .focus-grammar .focus-body{background:#f5f6ff;border-color:#90a8e8;color:#0a1450;}
+
+  /* Expression rose */
+  .focus-slang{border:1.5px solid #d890c8;}
+  .focus-slang .focus-header{background:#fdf0fa;}
+  .focus-slang .focus-tag{background:#d890c8;color:#480a40;}
+  .focus-slang .focus-title{color:#580a50;}
+  .focus-slang .focus-body{background:#fff5fc;border-color:#d890c8;color:#380830;}
+
+  /* Attention teal */
+  .focus-expr{border:1.5px solid #78b8d0;}
+  .focus-expr .focus-header{background:#edf8fc;}
+  .focus-expr .focus-tag{background:#78b8d0;color:#08303c;}
+  .focus-expr .focus-title{color:#08303c;}
+  .focus-expr .focus-body{background:#f2fbfd;border-color:#78b8d0;color:#062028;}
+
+  /* Lyrics/structure purple */
+  .focus-pron{border:1.5px solid #b0a0d8;}
+  .focus-pron .focus-header{background:#f5f0ff;}
+  .focus-pron .focus-tag{background:#b0a0d8;color:#2a1060;}
+  .focus-pron .focus-title{color:#2a1060;}
+  .focus-pron .focus-body{background:#faf7ff;border-color:#b0a0d8;color:#1a0848;}
+
+  /* ── MESSAGE ── */
+  .message-reveal{text-align:center;margin:3.2rem 0 1rem;}
+  .btn-message{font-family:'Outfit',sans-serif;font-size:16px;font-weight:600;background:linear-gradient(135deg,var(--accent-dark),#6878c0);color:#fff;border:none;border-radius:13px;padding:17px 38px;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:10px;}
+  .btn-message:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(42,52,120,.3);}
+  .message-panel{display:none;margin-top:1rem;}
+  .message-panel.show{display:block;}
+  .msg-card{background:linear-gradient(135deg,#eeeffe,#e4e8ff);border:1.5px solid #b8c0e8;border-radius:16px;padding:2rem 2.2rem;margin-bottom:1rem;}
+  .msg-card-title{font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--accent);margin-bottom:14px;}
+  .msg-card-text{font-size:15px;line-height:2;color:var(--text);}
+  .msg-card-text .highlight{background:#c0c8f8;border-radius:4px;padding:1px 5px;}
+
+  /* ── FULL LYRICS ── */
+  .full-lyrics-btn-wrap{text-align:center;margin:2.5rem 0 1rem;}
+  .btn-full{font-family:'Outfit',sans-serif;font-size:16px;font-weight:600;background:var(--accent2);color:#fff;border:none;border-radius:13px;padding:17px 38px;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:10px;}
+  .btn-full:hover{background:#6a2078;transform:translateY(-2px);box-shadow:0 6px 20px rgba(138,74,144,.3);}
+  .full-lyrics-panel{display:none;margin-top:1rem;}
+  .full-lyrics-panel.show{display:block;}
+  .lyrics-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:1rem;}
+  .lyrics-card-hdr{background:var(--accent);color:#fff;padding:11px 20px;display:flex;align-items:center;justify-content:space-between;}
+  .lyrics-card-hdr-title{font-size:14px;font-weight:500;}
+  .lyrics-card-hdr-tag{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.6);}
+  .lyrics-card-body{display:grid;grid-template-columns:1fr 1fr;gap:0;}
+  .lyrics-col{padding:1.3rem 1.5rem;}
+  .lyrics-col+.lyrics-col{border-left:1px solid var(--border);}
+  .lyrics-col-label{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:11px;font-weight:600;}
+  .lyrics-col-text{font-size:14px;line-height:2.3;white-space:pre-wrap;color:var(--text);}
+  .lyrics-col-text.jp{color:var(--muted);font-size:13px;}
+  .sing-note{text-align:center;padding:1.5rem;background:var(--surface);border:1px solid var(--border);border-radius:13px;font-size:15px;color:var(--muted);line-height:1.9;margin-top:1rem;}
+  .sing-note strong{color:var(--accent);font-size:20px;display:block;margin-bottom:8px;}
+
+  @media(max-width:580px){
+    .hdr{padding:2rem 1.4rem 1.6rem;}
+    .hdr-deco{display:none;}
+    .wrap{padding:1.5rem 1rem 3rem;}
+    .vocab-grid{grid-template-columns:1fr;}
+    .lyrics-card-body{grid-template-columns:1fr;}
+    .lyrics-col+.lyrics-col{border-left:none;border-top:1px solid var(--border);}
+  }
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hdr-label">新高校1年生 Listening &amp; Reading Worksheet</div>
+  <div class="hdr-title">imagine if</div>
+  <div class="hdr-sub">gnash ／ 後悔と「もしも」の英語表現を深く学ぼう</div>
+  <div class="hdr-deco">💭</div>
+</div>
+
+<div class="wrap">
+
+  <div class="step-intro">
+    <strong>この教材の進め方：</strong>問題は<strong>曲の流れの順番</strong>に並んでいます。上から順に解いていくと、歌詞全体の意味が少しずつ見えてきます。<br>
+    この曲の最大のテーマは <strong>"Imagine if ～"（もし〜だったら）</strong> という<strong>仮定・後悔の表現</strong>。高校英語で重要な「仮定法」につながる考え方が詰まっています。解説ボックス（▼）をクリックして確認しよう 🎵
+  </div>
+
+
+  <!-- =====================================================
+       STEP 1 — Chorus 冒頭
+       ===================================================== -->
+  <div class="flow-marker">
+    <div class="flow-num">1</div>
+    <div class="flow-info">
+      <div class="flow-title">リスニング穴埋め①
+        <span class="flow-badge diff-easy">かんたん</span>
+      </div>
+      <div class="flow-sub">冒頭のサビ（Chorus）から</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="lyric-section-tag">Chorus — 冒頭</div>
+
+    <!-- ① night -->
+    <div class="lyric-block">
+      <div class="lyric-line">
+        <span class="lyric-word">If I could go back just for a</span>
+        <span class="blank-num">①</span>
+        <span class="choice-group" id="cg1">
+          <button class="choice-btn" onclick="pick(1,this,'night')">night</button>
+          <button class="choice-btn" onclick="pick(1,this,'day')">day</button>
+          <button class="choice-btn" onclick="pick(1,this,'moment')">moment</button>
+        </span>
+      </div>
+      <div class="jp-line" id="jp1">もしも一晩だけ戻ることができるなら</div>
+    </div>
+
+    <!-- ② alright -->
+    <div class="lyric-block">
+      <div class="lyric-line">
+        <span class="lyric-word">I would see the future and I'd make it</span>
+        <span class="blank-num">②</span>
+        <span class="choice-group" id="cg2">
+          <button class="choice-btn" onclick="pick(2,this,'alright')">alright</button>
+          <button class="choice-btn" onclick="pick(2,this,'perfect')">perfect</button>
+          <button class="choice-btn" onclick="pick(2,this,'better')">better</button>
+        </span>
+      </div>
+      <div class="jp-line" id="jp2">未来を見てうまくいくようにできるのに</div>
+    </div>
+
+    <!-- ③ rewind -->
+    <div class="lyric-block">
+      <div class="lyric-line">
+        <span class="lyric-word">Oh, darling, if life was a movie I'd hit</span>
+        <span class="blank-num">③</span>
+        <span class="choice-group" id="cg3">
+          <button class="choice-btn" onclick="pick(3,this,'rewind')">rewind</button>
+          <button class="choice-btn" onclick="pick(3,this,'pause')">pause</button>
+          <button class="choice-btn" onclick="pick(3,this,'play')">play</button>
+        </span>
+      </div>
+      <div class="jp-line" id="jp3">ああもしも人生が映画だったなら巻き戻しボタンも押せる</div>
+    </div>
+
+    <!-- ④ turn back time -->
+    <div class="lyric-block">
+      <div class="lyric-line">
+        <span class="lyric-word">Imagine if I knew how to</span>
+        <span class="blank-num">④</span>
+        <span class="choice-group" id="cg4">
+          <button class="choice-btn" onclick="pick(4,this,'turn back time')">turn back time</button>
+          <button class="choice-btn" onclick="pick(4,this,'stop the clock')">stop the clock</button>
+          <button class="choice-btn" onclick="pick(4,this,'change my mind')">change my mind</button>
+        </span>
+      </div>
+      <div class="jp-line" id="jp4">僕が時間を戻せたらなって思うよ</div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-jp" onclick="toggleJP(this,'chorus1')">日本語訳を見る</button>
+      <button class="btn btn-ans" onclick="revealGroup([1,2,3,4])">答えを見る</button>
+    </div>
+
+    <div class="focus-box focus-grammar">
+      <span class="focus-tag">📖 文法</span>
+      <span class="focus-title">「If I could ～, I would ～」— 仮定法過去のキホン</span>
+      <p>"If I could go back just for a night, I would see the future and I'd make it alright"</p>
+      <p style="margin-top:8px;">これは<strong>仮定法過去</strong>と呼ばれる文の形です。<br>
+      「現実にはできないけれど、もしできたとしたら〜」という<strong>願望・後悔</strong>を表します。</p>
+      <div class="structure-box">
+        If + 主語 + <strong>could / were / 動詞の過去形</strong>、主語 + <strong>would / could</strong> + 動詞の原形<br>
+        <span style="font-size:13px;color:var(--muted);">※ 現在の事実に反することを想像するときに使う</span>
+      </div>
+      <p style="margin-top:8px;">普通のif文（条件文）との違い：</p>
+      <ul>
+        <li>条件文：If I <strong>can</strong> go back, I <strong>will</strong> make it alright.（実際に可能かもしれない）</li>
+        <li>仮定法：If I <strong>could</strong> go back, I <strong>would</strong> make it alright.（実際には戻れない）</li>
+      </ul>
+      <div class="eg-wrap">
+        <span class="eg-label">例文で確認</span>
+        <span class="eg-text">If I were a bird, I would fly to you.<br>
+        ＝ もし鳥だったら、あなたのところへ飛んで行くのに（実際には鳥じゃない）</span>
+      </div>
+    </div>
+
+    <div class="focus-box focus-expr">
+      <span class="focus-tag">💡 ここに注目</span>
+      <span class="focus-title">「I'd hit rewind」— 映画の比喩が表すもの</span>
+      <p>"if life was a movie I'd hit rewind"（もし人生が映画だったなら巻き戻しボタンを押すのに）</p>
+      <p style="margin-top:8px;">"rewind" は映画やビデオを「巻き戻す」こと。<br>
+      人生を映画に例えて「やり直したい」という気持ちをシンプルに表現しています。<br>
+      "hit rewind" ＝ 巻き戻しボタンを押す、という動詞句です。</p>
+      <div class="eg-wrap">
+        <span class="eg-label">似た表現</span>
+        <span class="eg-text">I wish I could hit rewind on that moment.<br>
+        ＝ あの瞬間を巻き戻せたらと思う</span>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- =====================================================
+       STEP 2 — Verse 1（Imagine if ～ 連続）
+       ===================================================== -->
+  <div class="flow-marker">
+    <div class="flow-num">2</div>
+    <div class="flow-info">
+      <div class="flow-title">リスニング穴埋め②
+        <span class="flow-badge diff-easy">かんたん〜ふつう</span>
+      </div>
+      <div class="flow-sub">Verse 1 — 「もしも」の連続</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="lyric-section-tag">Verse 1</div>
+
+    <!-- ⑤ messed up -->
+    <div class="lyric-block">
+      <div class="lyric-line">
+        <span class="lyric-word">Imagine if I never</span>
+        <span class="blank-num">⑤</span>
+        <span class="choice-group" id="cg5">
+          <button class="choice-btn" onclick="pick(5,this,'messed up')">messed up</button>
+          <button class="choice-btn" onclick="pick(5,this,'gave up')">gave up</button>
+          <button class="choice-btn" onclick="pick(5,this,'showed up')">showed up</button>
+        </span>
+      </div>
+      <div class="jp-line" id="jp5">一度もやらかさなかったらって思う</div>
+    </div>
+
+    <!-- ⑥ broke up -->
+    <div class="lyric-block">
+      <div class="lyric-line">
+        <span class="lyric-word">Imagine if we never even</span>
+        <span class="blank-num">⑥</span>
+        <span class="choice-group" id="cg6">
+          <button class="choice-btn" onclick="pick(6,this,'broke up')">broke up</button>
+          <button class="choice-btn" onclick="pick(6,this,'gave up')">gave up</button>
+          <button class="choice-btn" onclick="pick(6,this,'split up')">split up</button>
+        </span>
+      </div>
+      <div class="jp-line" id="jp6">僕たちが別れなかったらって思うよ</div>
+    </div>
+
+    <!-- ⑦ coward -->
+    <div class="lyric-block">
+      <div class="lyric-line">
+        <span class="lyric-word">Imagine if I wasn't such a</span>
+        <span class="blank-num">⑦</span>
+        <span class="choice-group" id="cg7">
+          <button class="choice-btn" onclick="pick(7,this,'coward')">coward</button>
+          <button class="choice-btn" onclick="pick(7,this,'fool')">fool</button>
+          <button class="choice-btn" onclick="pick(7,this,'loser')">loser</button>
+        </span>
+      </div>
+      <div class="jp-line" id="jp7">自分が臆病者じゃなくて</div>
+    </div>
+
+    <!-- ⑧ eye -->
+    <div class="lyric-block">
+      <div class="lyric-line">
+        <span class="lyric-word">In my heart to look you in the</span>
+        <span class="blank-num">⑧</span>
+        <span class="choice-group" id="cg8">
+          <button class="choice-btn" onclick="pick(8,this,'eye')">eye</button>
+          <button class="choice-btn" onclick="pick(8,this,'face')">face</button>
+          <button class="choice-btn" onclick="pick(8,this,'heart')">heart</button>
+        </span>
+      </div>
+      <div class="jp-line" id="jp8">心の中にあって君の目を見られればなって思う</div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-jp" onclick="toggleJP(this,'verse1')">日本語訳を見る</button>
+      <button class="btn btn-ans" onclick="revealGroup([5,6,7,8])">答えを見る</button>
+    </div>
+
+    <div class="focus-box focus-grammar">
+      <span class="focus-tag">📖 文法</span>
+      <span class="focus-title">「Imagine if ～」— 「もし〜だったら想像してみて」</span>
+      <p>"Imagine if I never messed up" は「もし一度もやらかさなかったとしたら、想像してみて」という意味です。</p>
+      <p style="margin-top:8px;">"Imagine if ～" は命令文で始まり、<strong>「〜だったらどうだろうと想像してみて」</strong>という表現です。<br>
+      この曲ではこのフレーズが繰り返されることで、主人公の後悔がどれだけ深いかが伝わってきます。</p>
+      <div class="eg-wrap">
+        <span class="eg-label">例文で確認</span>
+        <span class="eg-text">Imagine if we had never met.<br>
+        ＝ もし僕たちが出会わなかったとしたら、想像してみて</span>
+      </div>
+    </div>
+
+    <div class="focus-box focus-slang">
+      <span class="focus-tag">🗣️ 表現</span>
+      <span class="focus-title">「messed up」「broke up」— 動詞句（句動詞）の復習</span>
+      <p>この曲には <strong>句動詞（phrasal verb）</strong> が多く登場します。</p>
+      <ul>
+        <li><strong>mess up</strong> ＝ やらかす・失敗する・台無しにする</li>
+        <li><strong>break up</strong> ＝ （恋人と）別れる・関係を終わらせる</li>
+        <li><strong>look up</strong> ＝ 調べる / <strong>give up</strong> ＝ あきらめる など…</li>
+      </ul>
+      <p style="margin-top:8px;">句動詞は「動詞＋前置詞・副詞」の組み合わせで、合体した新しい意味を持ちます。<br>
+      高校英語で重要な学習項目のひとつです。</p>
+    </div>
+
+    <div class="focus-box focus-expr">
+      <span class="focus-tag">💡 ここに注目</span>
+      <span class="focus-title">「look you in the eye」— 「目をまっすぐ見る」という慣用表現</span>
+      <p>"look you in the eye"（君の目を見る）は、<strong>「正直に・誠実に向き合う」</strong>という意味を持つ慣用表現です。</p>
+      <p style="margin-top:8px;">臆病で、隠れた勇気があれば君の目を見られたのに — という後悔の表現として使われています。<br>
+      "look someone in the eye" は日本語の「目を見て話す」に近いニュアンスです。</p>
+      <div class="eg-wrap">
+        <span class="eg-label">例文で確認</span>
+        <span class="eg-text">I couldn't look him in the eye after what I did.<br>
+        ＝ 自分のしたことの後、彼の目を見ることができなかった</span>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- =====================================================
+       STEP 3 — Bridge（Lost our love）
+       ===================================================== -->
+  <div class="flow-marker">
+    <div class="flow-num">3</div>
+    <div class="flow-info">
+      <div class="flow-title">単語クイズ①
+        <span class="flow-badge diff-easy">ふつう</span>
+      </div>
+      <div class="flow-sub">Bridge（ブリッジ）に登場する単語を確認しよう</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="lyric-section-tag">Bridge</div>
+    <div class="vocab-grid">
+
+      <div class="vc">
+        <div class="vc-word">mess</div>
+        <div class="vc-hint">"lost our love in the mess we made"</div>
+        <div class="vc-choices" id="vc1">
+          <div class="vc-opt" onclick="vq('vc1',this,false)">① 旅・冒険</div>
+          <div class="vc-opt" onclick="vq('vc1',this,true)">② 混乱・失敗・ぐちゃぐちゃな状況</div>
+          <div class="vc-opt" onclick="vq('vc1',this,false)">③ 秘密・約束</div>
+        </div>
+      </div>
+
+      <div class="vc">
+        <div class="vc-word">stranger</div>
+        <div class="vc-hint">"would you be a stranger"</div>
+        <div class="vc-choices" id="vc2">
+          <div class="vc-opt" onclick="vq('vc2',this,false)">① 親友・相棒</div>
+          <div class="vc-opt" onclick="vq('vc2',this,true)">② 見知らぬ人・疎遠になった人</div>
+          <div class="vc-opt" onclick="vq('vc2',this,false)">③ 恋人・パートナー</div>
+        </div>
+      </div>
+
+      <div class="vc">
+        <div class="vc-word">bitter end</div>
+        <div class="vc-hint">"until the very bitter end"</div>
+        <div class="vc-choices" id="vc3">
+          <div class="vc-opt" onclick="vq('vc3',this,false)">① 幸せな結末</div>
+          <div class="vc-opt" onclick="vq('vc3',this,true)">② 辛い・苦い結末・最後まで</div>
+          <div class="vc-opt" onclick="vq('vc3',this,false)">③ 突然の終わり</div>
+        </div>
+      </div>
+
+      <div class="vc">
+        <div class="vc-word">winding road</div>
+        <div class="vc-hint">"the long and winding road"</div>
+        <div class="vc-choices" id="vc4">
+          <div class="vc-opt" onclick="vq('vc4',this,false)">① まっすぐな広い道</div>
+          <div class="vc-opt" onclick="vq('vc4',this,false)">② 短い近道</div>
+          <div class="vc-opt" onclick="vq('vc4',this,true)">③ 長く曲がりくねった道</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="focus-box focus-grammar">
+      <span class="focus-tag">📖 文法</span>
+      <span class="focus-title">「would you be a stranger or would we be more than friends?」— 仮定のwould</span>
+      <p>"I wonder if I saw your face again, <strong>would you be</strong> a stranger <strong>or would we be</strong> more than friends?"</p>
+      <p style="margin-top:8px;">ここでの "would" は仮定・不確かな未来を表しています。<br>
+      「もしまた会ったとしたら、君は（今の僕にとって）見知らぬ人なの？それとも友達以上？」という問いかけです。</p>
+      <div class="eg-wrap">
+        <span class="eg-label">覚えておこう</span>
+        <span class="eg-text">"more than friends" ＝ 友達以上の関係<br>
+        「付き合っているわけではないけど、特別な関係」を表す英語表現</span>
+      </div>
+    </div>
+
+    <div class="focus-box focus-pron">
+      <span class="focus-tag">🎵 歌詞の仕掛け</span>
+      <span class="focus-title">「If tomorrow was yesterday」— 時間軸が逆になった世界</span>
+      <p>"If tomorrow was yesterday" は直訳すると「もし明日が昨日だったなら」。</p>
+      <p style="margin-top:8px;">時間が逆向きに流れたら、過去に戻れたら — という発想です。<br>
+      論理的にはありえないことを、あえて言葉にすることで<strong>「それほど時間を戻したい」</strong>という強い後悔を表しています。</p>
+      <p style="margin-top:8px;">この曲の全体テーマである「もしも」「やり直し」を一言で凝縮したフレーズです。</p>
+    </div>
+  </div>
+
+
+  <!-- =====================================================
+       STEP 4 — Verse 2（Imagine if ～ 続き）
+       ===================================================== -->
+  <div class="flow-marker">
+    <div class="flow-num">4</div>
+    <div class="flow-info">
+      <div class="flow-title">リスニング穴埋め③
+        <span class="flow-badge diff-mid">やや難しい</span>
+      </div>
+      <div class="flow-sub">Verse 2 — 「もしも」のさらなる深まり</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="lyric-section-tag">Verse 2</div>
+
+    <!-- ⑨ fear -->
+    <div class="lyric-block">
+      <div class="lyric-line">
+        <span class="lyric-word">Imagine if we never felt</span>
+        <span class="blank-num">⑨</span>
+        <span class="choice-group" id="cg9">
+          <button class="choice-btn" onclick="pick(9,this,'fear')">fear</button>
+          <button class="choice-btn" onclick="pick(9,this,'pain')">pain</button>
+          <button class="choice-btn" onclick="pick(9,this,'doubt')">doubt</button>
+        </span>
+      </div>
+      <div class="jp-line" id="jp9">僕たちが怖がらなかったらって</div>
+    </div>
+
+    <!-- ⑩ tears -->
+    <div class="lyric-block">
+      <div class="lyric-line">
+        <span class="lyric-word">Imagine we were brave enough to never hide the</span>
+        <span class="blank-num">⑩</span>
+        <span class="choice-group" id="cg10">
+          <button class="choice-btn" onclick="pick(10,this,'tears')">tears</button>
+          <button class="choice-btn" onclick="pick(10,this,'truth')">truth</button>
+          <button class="choice-btn" onclick="pick(10,this,'pain')">pain</button>
+        </span>
+      </div>
+      <div class="jp-line" id="jp10">僕たちが互いに涙を見せる勇気があったならって思う</div>
+    </div>
+
+    <!-- ⑪ broken -->
+    <div class="lyric-block">
+      <div class="lyric-line">
+        <span class="lyric-word">Didn't even realize we were</span>
+        <span class="blank-num">⑪</span>
+        <span class="choice-group" id="cg11">
+          <button class="choice-btn" onclick="pick(11,this,'broken')">broken</button>
+          <button class="choice-btn" onclick="pick(11,this,'fading')">fading</button>
+          <button class="choice-btn" onclick="pick(11,this,'falling')">falling</button>
+        </span>
+      </div>
+      <div class="jp-line" id="jp11">僕らの関係がすでに終わっていることすら気づかなかった</div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-jp" onclick="toggleJP(this,'verse2')">日本語訳を見る</button>
+      <button class="btn btn-ans" onclick="revealGroup([9,10,11])">答えを見る</button>
+    </div>
+
+    <div class="focus-box focus-grammar">
+      <span class="focus-tag">📖 文法</span>
+      <span class="focus-title">「brave enough to never hide the tears」— enough to ～ の構造</span>
+      <p>"brave <strong>enough to</strong> never hide the tears"</p>
+      <p style="margin-top:8px;">"enough to ～" は「〜するほど十分に…だ」という意味の表現です。</p>
+      <div class="structure-box">
+        形容詞 + enough + to + 動詞の原形<br>
+        brave enough to hide ＝ 隠せるほど勇敢な
+      </div>
+      <p style="margin-top:8px;">この文では "never" があるので「涙を<strong>隠さない</strong>ほど勇敢」という意味になります。</p>
+      <div class="eg-wrap">
+        <span class="eg-label">例文で確認</span>
+        <span class="eg-text">She was strong enough to say goodbye.<br>
+        ＝ 彼女はさよならを言えるほど強かった</span>
+      </div>
+    </div>
+
+    <div class="focus-box focus-expr">
+      <span class="focus-tag">💡 ここに注目</span>
+      <span class="focus-title">「I just got so caught up in the moment」— catch up と catch up in の違い</span>
+      <p>"I just got so <strong>caught up in</strong> the moment"（今まさにこの瞬間に閉じ込められて）</p>
+      <p style="margin-top:8px;">"get caught up in ～" は「〜に夢中になる・〜にとらわれてしまう」という表現です。<br>
+      良い意味にも悪い意味にも使われます。</p>
+      <ul>
+        <li>"caught up in the moment" ＝ その瞬間に没頭しすぎて周りが見えなくなった</li>
+        <li>"caught up in work" ＝ 仕事にどっぷりはまってしまった</li>
+      </ul>
+      <p style="margin-top:6px;">目の前のことに夢中で「関係が終わっていたことに気づけなかった」という後悔が込められています。</p>
+    </div>
+  </div>
+
+
+  <!-- =====================================================
+       STEP 5 — Outro（Imagine what the world be like）
+       ===================================================== -->
+  <div class="flow-marker">
+    <div class="flow-num">5</div>
+    <div class="flow-info">
+      <div class="flow-title">和訳にチャレンジ
+        <span class="flow-badge diff-mid">やや難しい</span>
+      </div>
+      <div class="flow-sub">Outro — 個人から世界へ広がる「もしも」</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="lyric-section-tag">Outro</div>
+    <p class="q-label">次の英文を日本語にしなさい。</p>
+    <div class="q-note">"Imagine what the world be like if everybody stayed in love."</div>
+    <textarea class="answer-input" placeholder="日本語訳を書いてください"></textarea>
+    <div class="btn-row"><button class="btn btn-hint" onclick="showHint('h1')">訳・解説を見る</button></div>
+    <div class="hint-box" id="h1">
+      <span class="answer-label">参考訳</span>
+      「もしみんなが愛し続けたまま（愛を失わなかった）としたら、世界はどんな場所になるだろう。」<br><br>
+      <span style="font-size:13.5px;">stayed in love ＝ 愛し続けた・愛の状態にとどまった<br>
+      ※ "what the world be like" は口語・歌詞で "what the world would be like"（世界はどんな姿だろう）の would が省略された形です。</span>
+    </div>
+    <div class="focus-box focus-grammar">
+      <span class="focus-tag">📖 文法</span>
+      <span class="focus-title">「stay in love」と「stay + 形容詞」— 状態の継続を表す stay</span>
+      <p>"everybody <strong>stayed in love</strong>"</p>
+      <p style="margin-top:8px;">"stay + 形容詞 / 名詞" は「〜の状態のままでいる・〜であり続ける」という意味です。</p>
+      <ul>
+        <li>stay in love ＝ 愛し続ける・愛の状態にとどまる</li>
+        <li>stay healthy ＝ 健康でいる</li>
+        <li>stay offline ＝ オフライン（接続を切った）状態でいる ← 次の歌詞にも登場！</li>
+      </ul>
+      <div class="eg-wrap">
+        <span class="eg-label">例文で確認</span>
+        <span class="eg-text">Stay positive, no matter what happens.<br>
+        ＝ 何があってもポジティブでいて</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="lyric-section-tag">Outro</div>
+    <p class="q-label">次の英文を日本語にしなさい。（チャレンジ！）</p>
+    <div class="q-note">"Imagine what the world be like if everybody stayed offline."</div>
+    <textarea class="answer-input" placeholder="日本語訳を書いてください"></textarea>
+    <div class="btn-row"><button class="btn btn-hint" onclick="showHint('h2')">訳・解説を見る</button></div>
+    <div class="hint-box" id="h2">
+      <span class="answer-label">参考訳</span>
+      「もしみんながスマホ（SNS）から離れていたとしたら、世界はどんな場所になるだろう。」<br><br>
+      <span style="font-size:13.5px;">stay offline ＝ オフライン状態でいる＝スマホやSNSから離れた状態でいる<br>
+      「愛」だけでなく「スマホを置く」ことまで想像の対象を広げている点に注目。個人の後悔が社会へのメッセージに変わっています。</span>
+    </div>
+    <div class="focus-box focus-pron">
+      <span class="focus-tag">🎵 歌詞の仕掛け</span>
+      <span class="focus-title">Outro で「もしも」が個人から世界へ広がる</span>
+      <p>曲全体を通じて "Imagine if I ～"（僕が〜だったら）と個人の後悔を歌っていたのが、<br>
+      Outro では <strong>"Imagine what the world be like if everybody ～"</strong>（みんなが〜だったら世界はどうなる）と<strong>世界規模</strong>に広がります。</p>
+      <p style="margin-top:8px;">個人の「愛の後悔」が、世界中の人に共通する問いかけに変わる — これがこの曲の締めくくりの巧みさです。</p>
+    </div>
+  </div>
+
+
+  <!-- =====================================================
+       STEP 6 — 単語クイズ②（全体から）
+       ===================================================== -->
+  <div class="flow-marker">
+    <div class="flow-num">6</div>
+    <div class="flow-info">
+      <div class="flow-title">単語クイズ②
+        <span class="flow-badge diff-mid">ふつう〜やや難しい</span>
+      </div>
+      <div class="flow-sub">曲全体から — 重要表現の意味を確認しよう</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="lyric-section-tag">全体から — 単語・表現クイズ</div>
+    <div class="vocab-grid">
+
+      <div class="vc">
+        <div class="vc-word">coward</div>
+        <div class="vc-hint">"I wasn't such a coward"</div>
+        <div class="vc-choices" id="vc5">
+          <div class="vc-opt" onclick="vq('vc5',this,false)">① 嘘つき・詐欺師</div>
+          <div class="vc-opt" onclick="vq('vc5',this,true)">② 臆病者・勇気のない人</div>
+          <div class="vc-opt" onclick="vq('vc5',this,false)">③ 怒りっぽい人</div>
+        </div>
+      </div>
+
+      <div class="vc">
+        <div class="vc-word">courage</div>
+        <div class="vc-hint">"the courage hidden somewhere in my heart"</div>
+        <div class="vc-choices" id="vc6">
+          <div class="vc-opt" onclick="vq('vc6',this,false)">① 怒り・憎しみ</div>
+          <div class="vc-opt" onclick="vq('vc6',this,true)">② 勇気・度胸</div>
+          <div class="vc-opt" onclick="vq('vc6',this,false)">③ 喜び・希望</div>
+        </div>
+      </div>
+
+      <div class="vc">
+        <div class="vc-word">sanity</div>
+        <div class="vc-hint">"my sanity was actually here"</div>
+        <div class="vc-choices" id="vc7">
+          <div class="vc-opt" onclick="vq('vc7',this,false)">① 自由・解放感</div>
+          <div class="vc-opt" onclick="vq('vc7',this,true)">② 正気・冷静さ・精神の安定</div>
+          <div class="vc-opt" onclick="vq('vc7',this,false)">③ 幸運・運</div>
+        </div>
+      </div>
+
+      <div class="vc">
+        <div class="vc-word">realize</div>
+        <div class="vc-hint">"didn't even realize we were broken"</div>
+        <div class="vc-choices" id="vc8">
+          <div class="vc-opt" onclick="vq('vc8',this,false)">① 信じる・確信する</div>
+          <div class="vc-opt" onclick="vq('vc8',this,false)">② 望む・希望する</div>
+          <div class="vc-opt" onclick="vq('vc8',this,true)">③ 気づく・はっと理解する</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="focus-box focus-grammar">
+      <span class="focus-tag">📖 文法</span>
+      <span class="focus-title">「didn't even realize」— even の強調用法</span>
+      <p>"Didn't <strong>even</strong> realize we were broken"</p>
+      <p style="margin-top:8px;">"even" を否定文に使うと「〜すらしなかった・〜さえも気づかなかった」という<strong>強い強調</strong>になります。</p>
+      <div class="structure-box">
+        didn't realize ＝ 気づかなかった<br>
+        didn't <strong>even</strong> realize ＝ 気づきさえしなかった（もっと強い）
+      </div>
+      <div class="eg-wrap">
+        <span class="eg-label">例文で確認</span>
+        <span class="eg-text">I didn't even notice she was crying.<br>
+        ＝ 彼女が泣いていることにすら気づかなかった</span>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- =====================================================
+       STEP 7 — メッセージを読み解こう
+       ===================================================== -->
+  <div class="flow-marker">
+    <div class="flow-num">7</div>
+    <div class="flow-info">
+      <div class="flow-title">曲のメッセージを読み解こう
+        <span class="flow-badge diff-hard">難しい</span>
+      </div>
+      <div class="flow-sub">歌詞全体の意味を深く考えよう</div>
+    </div>
+  </div>
+
+  <div class="think-box">
+    <div class="think-label">Q 1 — 「自分を責める言葉」を歌詞から集めよう</div>
+    <div class="think-q">
+      この曲の主人公は自分を責め続けています。歌詞の中から「自分の欠点・失敗」を表す英語表現をできるだけ書き出してみましょう。
+    </div>
+    <textarea class="answer-input" placeholder="例：I never messed up... I wasn't such a coward... など"></textarea>
+    <div class="btn-row"><button class="btn btn-hint" onclick="showHint('think1')">ヒントを見る</button></div>
+    <div class="hint-box" id="think1">
+      <span class="answer-label">見つかりましたか？</span>
+      ① "I never messed up"（一度もやらかさなかったら）<br>
+      ② "we never even broke up"（別れなかったら）<br>
+      ③ "I never told a lie"（嘘をつかなかったら）<br>
+      ④ "I wasn't such a coward"（臆病者じゃなかったら）<br>
+      ⑤ "I had the courage … to look you in the eye"（目を見る勇気があったら）<br>
+      ⑥ "I didn't have to worry about everything"（心配しなくてよかったら）<br>
+      ⑦ "Didn't even realize we were broken"（気づきさえしなかった）<br><br>
+      すべて "Imagine if ～"（もし〜だったら）の形で後悔を表しています。
+    </div>
+  </div>
+
+  <div class="think-box">
+    <div class="think-label">Q 2 — この曲と「The Lazy Song」を比べてみよう</div>
+    <div class="think-q">
+      前に学んだ "The Lazy Song" と比べて、この曲のトーンや英語表現はどう違いますか？特に動詞の形（時制・法）の違いに注目して考えてみましょう。
+    </div>
+    <textarea class="answer-input" style="min-height:90px;" placeholder="自分の考えを書いてみよう（日本語でOK）"></textarea>
+    <div class="btn-row"><button class="btn btn-hint" onclick="showHint('think2')">ヒントを見る</button></div>
+    <div class="hint-box" id="think2">
+      <span class="answer-label">考え方のヒント</span>
+      <strong>The Lazy Song：</strong>「今日は何もしない！」→ <strong>現在・未来形（I don't / I'm gonna）</strong><br>
+      気持ち：開き直り・ポジティブ<br><br>
+      <strong>imagine if：</strong>「あのとき〜だったら…」→ <strong>仮定法（If I could / I would）</strong><br>
+      気持ち：後悔・切なさ<br><br>
+      同じ英語の「動詞」でも、<strong>時制と法（直説法・仮定法）が変わると</strong>、伝える感情がまったく変わります。<br>
+      英語の動詞の形は「文法」ではなく「気持ちを伝えるツール」だということが、曲を通じてよくわかります。
+    </div>
+  </div>
+
+  <div class="think-box">
+    <div class="think-label">Q 3 — あなたの「Imagine if ～」を書いてみよう</div>
+    <div class="think-q">
+      "Imagine if I ～" のパターンを使って、あなた自身の「もしも」を英語で2〜3文書いてみましょう。後悔でも、夢でも、ユーモアでも何でもOKです。
+    </div>
+    <textarea class="answer-input" style="min-height:90px;" placeholder="例：Imagine if I never had to study for exams.  Imagine if I could speak every language."></textarea>
+    <div class="btn-row"><button class="btn btn-hint" onclick="showHint('think3')">例文を見る</button></div>
+    <div class="hint-box" id="think3">
+      <span class="answer-label">例文</span>
+      "Imagine if I never had to take exams."（試験を受けなくてよかったら）<br>
+      "Imagine if I could speak every language in the world."（世界中の言語が話せたら）<br>
+      "Imagine if everybody stayed kind to each other."（みんなが互いに優しくし続けたら）<br><br>
+      <span style="font-size:13.5px;"><strong>パターン：</strong><br>
+      Imagine if I + 動詞の過去形 ～（個人の「もしも」）<br>
+      Imagine if everybody + 動詞の過去形 ～（世界規模の「もしも」）</span>
+    </div>
+  </div>
+
+
+  <!-- メッセージまとめ -->
+  <div class="message-reveal">
+    <button class="btn-message" onclick="toggleMessage()">
+      <span>✨</span>
+      <span id="msg-btn-text">この曲のメッセージをまとめて見る</span>
+    </button>
+  </div>
+
+  <div class="message-panel" id="message-panel">
+    <div class="msg-card">
+      <div class="msg-card-title">🎵 "imagine if" のメッセージ</div>
+      <div class="msg-card-text">
+        この曲は「後悔」の歌です。<span class="highlight">"Imagine if I never messed up"</span>、<span class="highlight">"Imagine if I wasn't such a coward"</span> — 自分の失敗をひとつひとつ数えながら、「もし〜だったら」と繰り返します。<br><br>
+        サビの <span class="highlight">"If I could go back just for a night"</span> は仮定法の典型的な使い方です。「戻ることはできない、でも戻れたら」という<strong>現実には叶わない願い</strong>を、"could / would" という動詞の形で表現しています。<br><br>
+        Outro では視点が個人から世界へ広がり、<span class="highlight">"Imagine what the world be like if everybody stayed in love"</span> と問いかけます。個人の後悔が、愛やつながりについての普遍的なメッセージに変わる瞬間です。<br><br>
+        高校英語の視点では：<strong>仮定法過去（If I could ～, I would ～）/ enough to ～ / get caught up in ～ / stay + 形容詞 / even の強調 / 句動詞</strong> など、重要文法が凝縮されています。
+      </div>
+    </div>
+  </div>
+
+
+  <!-- 歌詞全文 -->
+  <div class="full-lyrics-btn-wrap">
+    <button class="btn-full" onclick="toggleFullLyrics()">
+      <span>🎤</span>
+      <span id="full-btn-text">歌詞全文＋和訳を表示して歌おう！</span>
+    </button>
+  </div>
+
+  <div class="full-lyrics-panel" id="full-lyrics-panel">
+    <div class="sing-note">
+      <strong>🎶 Let's sing together!</strong>
+      「もしも」の気持ちを感じながら聴いてみましょう。
+    </div>
+
+    <div class="lyrics-card" style="margin-top:1.2rem;">
+      <div class="lyrics-card-hdr">
+        <span class="lyrics-card-hdr-title">Chorus（冒頭）</span>
+        <span class="lyrics-card-hdr-tag">chorus</span>
+      </div>
+      <div class="lyrics-card-body">
+        <div class="lyrics-col">
+          <div class="lyrics-col-label">English</div>
+          <div class="lyrics-col-text">If I could go back just for a night
+I would see the future and I'd make it alright
+Oh, darling, if life was a movie I'd hit rewind
+Imagine if I knew how to turn back time</div>
+        </div>
+        <div class="lyrics-col">
+          <div class="lyrics-col-label">日本語訳</div>
+          <div class="lyrics-col-text jp">もしも一晩だけ戻ることができるなら
+未来を見てうまくいくようにできるのに
+ああもしも人生が映画だったなら巻き戻しボタンも押せる
+僕が時間を戻せたらなって思うよ</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lyrics-card">
+      <div class="lyrics-card-hdr">
+        <span class="lyrics-card-hdr-title">Verse 1</span>
+        <span class="lyrics-card-hdr-tag">verse</span>
+      </div>
+      <div class="lyrics-card-body">
+        <div class="lyrics-col">
+          <div class="lyrics-col-label">English</div>
+          <div class="lyrics-col-text">Imagine if I never messed up
+Imagine if we never even broke up
+Imagine if I had the power to control the voices in my head
+And I could tell them all to shut the fuck up
+
+Imagine if I never told a lie
+Imagine if I knew how to always get it right
+Imagine if I wasn't such a coward
+And I had the courage hidden somewhere
+In my heart to look you in the eye, yeah, yeah</div>
+        </div>
+        <div class="lyrics-col">
+          <div class="lyrics-col-label">日本語訳</div>
+          <div class="lyrics-col-text jp">一度もやらかさなかったらって思う
+僕たちが別れなかったらって思うよ
+頭の中で聞こえてくる声をコントロールできたら、
+そしてそれに黙れって言えたらって思う
+
+僕が嘘つきじゃなかったら
+どんな時も正しいことをできたなら
+自分が臆病者じゃなくて
+秘められた勇気がどこか
+心の中にあって君の目を見られればなって思う</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lyrics-card">
+      <div class="lyrics-card-hdr">
+        <span class="lyrics-card-hdr-title">Bridge</span>
+        <span class="lyrics-card-hdr-tag">bridge</span>
+      </div>
+      <div class="lyrics-card-body">
+        <div class="lyrics-col">
+          <div class="lyrics-col-label">English</div>
+          <div class="lyrics-col-text">Lost our love in the mess we made
+If tomorrow was yesterday
+
+I wonder if I saw your face again
+Would you be a stranger or would we be more than friends?
+Would this be the beginning
+Or the long and winding road
+That takes us all the way around until the very bitter end?</div>
+        </div>
+        <div class="lyrics-col">
+          <div class="lyrics-col-label">日本語訳</div>
+          <div class="lyrics-col-text jp">自分たちが生んだ失敗で愛を失ったのか
+目が覚めたら昨日になってればいいのに
+
+君とまた会えるのかな
+君は僕と疎遠になってしまうの？それとも友達以上って感じ？
+これは何かの始まり？
+それとも長い曲がりくねった道の道中で
+僕たちに待っているのは散々歩いた後の悲しい結末なのかな</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lyrics-card">
+      <div class="lyrics-card-hdr">
+        <span class="lyrics-card-hdr-title">Verse 2</span>
+        <span class="lyrics-card-hdr-tag">verse</span>
+      </div>
+      <div class="lyrics-card-body">
+        <div class="lyrics-col">
+          <div class="lyrics-col-label">English</div>
+          <div class="lyrics-col-text">Imagine if we never felt fear
+Imagine we were brave enough to never hide the tears
+Imagine if I didn't have to worry about everything around me
+And my sanity was actually here
+
+I just got so caught up in the moment
+Didn't even realize we were broken</div>
+        </div>
+        <div class="lyrics-col">
+          <div class="lyrics-col-label">日本語訳</div>
+          <div class="lyrics-col-text jp">僕たちが怖がらなかったらって
+僕たちが互いに涙を見せる勇気があったならって思う
+自分のまわりの色々を心配しなくてもよかったのなら、
+そして今の僕が正気だったのならって思うよ
+
+今まさにこの瞬間に閉じ込められて
+僕らの関係がすでに終わっていることすら気づかなかった</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lyrics-card">
+      <div class="lyrics-card-hdr">
+        <span class="lyrics-card-hdr-title">Outro — 個人から世界へ</span>
+        <span class="lyrics-card-hdr-tag">outro</span>
+      </div>
+      <div class="lyrics-card-body">
+        <div class="lyrics-col">
+          <div class="lyrics-col-label">English</div>
+          <div class="lyrics-col-text">Imagine what the world be like
+If everybody stayed in love
+If everybody stayed offline
+Imagine what the world be like
+Imagine what the world be like
+
+But until then...</div>
+        </div>
+        <div class="lyrics-col">
+          <div class="lyrics-col-label">日本語訳</div>
+          <div class="lyrics-col-text jp">どんな世界なんだろう
+もしみんなが愛を捨てずに
+スマホのことも放っておけたら
+どんな世界になるんだろう
+どんな世界になるんだろうなあ
+
+でもそれまでは…</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sing-note" style="margin-top:1rem;">
+      「もしも」という言葉には、過去への後悔と未来への希望が同時に宿っています 💭<br>
+      <span style="font-size:14px;">仮定法 / enough to / get caught up in / stay ＋ 形容詞 — 今日出会った表現を授業でも使ってみてください。</span>
+    </div>
+  </div>
+
+</div><!-- /wrap -->
+
+<script>
+  /* ── ACCORDION ── */
+  function initFocusBoxes() {
+    document.querySelectorAll('.focus-box').forEach(box => {
+      const tagEl   = box.querySelector(':scope > .focus-tag');
+      const titleEl = box.querySelector(':scope > .focus-title');
+      if (!tagEl || !titleEl) return;
+      const tagHTML   = tagEl.outerHTML;
+      const titleText = titleEl.textContent.trim();
+      const bodyNodes = [];
+      Array.from(box.childNodes).forEach(n => {
+        if (n !== tagEl && n !== titleEl) bodyNodes.push(n.cloneNode(true));
+      });
+      const savedStyle = box.getAttribute('style') || '';
+      box.innerHTML = '';
+      if (savedStyle) box.setAttribute('style', savedStyle);
+      const header = document.createElement('div');
+      header.className = 'focus-header';
+      header.innerHTML = tagHTML +
+        `<span class="focus-title">${titleText}</span>` +
+        `<span class="focus-arrow">▼</span>`;
+      const body = document.createElement('div');
+      body.className = 'focus-body';
+      bodyNodes.forEach(n => body.appendChild(n));
+      box.appendChild(header);
+      box.appendChild(body);
+      header.addEventListener('click', () => box.classList.toggle('open'));
+    });
+  }
+  document.addEventListener('DOMContentLoaded', initFocusBoxes);
+
+  /* ── JP TOGGLE ── */
+  const jpMap = {
+    chorus1: ['jp1','jp2','jp3','jp4'],
+    verse1:  ['jp5','jp6','jp7','jp8'],
+    verse2:  ['jp9','jp10','jp11']
+  };
+  const jpState = {};
+  function toggleJP(btn, group) {
+    jpState[group] = !jpState[group];
+    (jpMap[group]||[]).forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('show', jpState[group]);
+    });
+    btn.textContent = jpState[group] ? '日本語訳を隠す' : '日本語訳を見る';
+  }
+
+  /* ── CHOICE PICK ── */
+  function pick(qn, btn) {
+    const cg = document.getElementById('cg'+qn);
+    Array.from(cg.children).forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+  }
+
+  /* ── REVEAL ANSWERS ── */
+  const correctAns = {
+    1:'night',       2:'alright',   3:'rewind',    4:'turn back time',
+    5:'messed up',   6:'broke up',  7:'coward',    8:'eye',
+    9:'fear',        10:'tears',    11:'broken'
+  };
+  function revealGroup(nums) {
+    nums.forEach(qn => {
+      const cg = document.getElementById('cg'+qn);
+      if (!cg) return;
+      const ans = correctAns[qn];
+      Array.from(cg.children).forEach(b => {
+        const v = b.textContent.trim();
+        if (v === ans) {
+          b.className = 'choice-btn revealed-ans';
+        } else if (b.classList.contains('selected') && v !== ans) {
+          b.className = 'choice-btn revealed-ng';
+        } else {
+          b.className = 'choice-btn';
+          b.style.opacity = '0.4';
+        }
+        b.onclick = null;
+      });
+    });
+  }
+
+  /* ── VOCAB QUIZ ── */
+  function vq(cid, el, isOk) {
+    const c = document.getElementById(cid);
+    if (c.querySelector('.sel-ok,.sel-ng')) return;
+    el.classList.add(isOk ? 'sel-ok' : 'sel-ng');
+    if (!isOk) Array.from(c.children).forEach(ch => {
+      if (ch.onclick && ch.onclick.toString().includes(',true)')) ch.classList.add('reveal-ok');
+    });
+  }
+
+  /* ── HINT TOGGLE ── */
+  function showHint(id) {
+    document.getElementById(id).classList.toggle('show');
+  }
+
+  /* ── MESSAGE ── */
+  function toggleMessage() {
+    const p = document.getElementById('message-panel');
+    const on = p.classList.toggle('show');
+    document.getElementById('msg-btn-text').textContent = on ? 'メッセージを閉じる' : 'この曲のメッセージをまとめて見る';
+    if (on) p.scrollIntoView({behavior:'smooth', block:'start'});
+  }
+
+  /* ── FULL LYRICS ── */
+  function toggleFullLyrics() {
+    const p = document.getElementById('full-lyrics-panel');
+    const on = p.classList.toggle('show');
+    document.getElementById('full-btn-text').textContent = on ? '歌詞を隠す' : '歌詞全文＋和訳を表示して歌おう！';
+    if (on) p.scrollIntoView({behavior:'smooth', block:'start'});
+  }
+</script>
+</body>
+</html>
